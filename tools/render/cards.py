@@ -1,0 +1,32 @@
+import sys; sys.path.insert(0,'/tmp/vb-render')
+from rend import *
+B=lambda f,*a,**k:(lambda:place(f(*a,**k),rot=(0,0,152)))
+F=lambda f,r,*a,**k:(lambda:place(f(*a,**k),rot=r))
+C={}
+for n,c in dict(burgundy='#5c1420',glacier='#9fb6c6',silver='#d5d6d9',black='#1b1c1f',orange='#c8562a',deepblue='#2a3a5c').items(): C['iphone-pro-'+n]=(B(iphone_pro,c),7.7)
+C['iphone-duo']=(F(duo,(0,0,-20)),8.2)
+for n,c in dict(sky='#c6dcec',gold='#eadfc6').items(): C['iphone-air-'+n]=(B(iphone_std,c,cams='air'),7.7)
+C['iphone-17']=(B(iphone_std,'#cdbfe6'),7.7);C['iphone-17e']=(B(iphone_std,'#f3d5d8',cams='1'),7.7)
+C['iphone-16-pro']=(B(iphone_std,'#c4a78c',cams='pro'),7.7);C['iphone-16']=(B(iphone_std,'#5a72d8'),7.7)
+C['iphone-15-pro']=(B(iphone_std,'#a49c90',cams='pro'),7.7);C['iphone-15']=(B(iphone_std,'#f2cdd2',cams='d'),7.7)
+C['iphone-14-pro']=(B(iphone_std,'#4c4258',cams='pro'),7.7);C['iphone-14']=(B(iphone_std,'#a9c0d8',cams='d'),7.7);C['iphone-13']=(B(iphone_std,'#e9e4da',cams='d'),7.7)
+for n,c in dict(citrus='#dfe08a',midnight='#22272f',sky='#c3d3de',black='#2b2c30',silver='#cfd1d5').items(): C['macbook-'+n]=(lambda c=c:place(macbook(c),(0,0,-8.5),(0,0,-24)),19)
+for n,c,s in (('ipad','#9db8de',1),('ipad-mini','#c9bfe0',.78),('ipad-air','#c0cddc',1),('ipad-pro','#2e2f33',1)): C[n]=(lambda c=c,s=s:place(ipad(c),rot=(0,0,-28),s=s),13.4)
+C['airpods']=(lambda:place(airpods(False),(0,0,-2),(0,0,-15)),5.1);C['airpods-pro']=(lambda:place(airpods(),(0,0,-2),(0,0,-15)),5.1)
+C['airpods-max']=(lambda:place(headphones(),(0,0,-3.8),(0,0,-32)),10.5)
+C['watch-series']=(F(watch,(0,0,-30),'#3a2c22','#20201f'),3.7);C['watch-gold']=(F(watch,(0,0,-30),'#e0c79c','#e9e2d6'),3.7);C['watch-ultra']=(F(watch,(0,0,-30),'#b8aa98','#d06a2a',ultra=True),3.9);C['watch-se']=(F(watch,(0,0,-30),'#d8d9dc','#9fb3cc'),3.7)
+for n,c in dict(violet='#4a4684',black='#1d1e22',sky='#b9d0e6',white='#eceae6').items(): C['galaxy-ultra-'+n]=(B(galaxy,c),8.5)
+C['galaxy-s']=(B(galaxy,'#b9d0e6',kind='std'),7.8);C['galaxy-old']=(B(galaxy,'#c3b0cb',kind='old'),8.5);C['galaxy-a']=(B(galaxy,'#c7e0d2',kind='std'),7.8)
+C['galaxy-fold-ultra']=(F(fold,(0,0,20),'#38343f'),9.2);C['galaxy-fold']=(F(fold,(0,0,-18),'#a79cc4',wall='w_gold'),9.2);C['galaxy-flip']=(F(flip,(0,0,25)),9.2);C['galaxy-tab']=(F(ipad,(0,90,0),'#3a3c42',wall='w_fold'),11)
+for n,c,m in (('olive','#6d7560','#8b9080'),('canyon','#c99a86','#d8b09c'),('fog','#c9d2d8','#d6dde2'),('obsidian','#24262a','#2d2f34'),('pistachio','#c4d6a8','#b4c49c')): C['pixel-'+n]=(B(pixel,c,m),7.9)
+C['ps5']=(F(ps5,(0,0,-38)),19.5);C['dualsense']=(F(dualsense,(-18,0,18)),6.6);C['dualsense-black']=(F(dualsense,(-18,0,-18),'#17181c'),6.6)
+C['tv']=(F(tv,(0,0,-20)),52);C['speaker']=(F(speaker,(0,0,-28)),13)
+if __name__=='__main__':
+    a,b=int(sys.argv[1]),int(sys.argv[2])
+    for i,(n,(f,S)) in enumerate(C.items()):
+        if i%b!=a: continue
+        reset(); sc=scene(520,600,40); f()
+        light=n in('airpods','airpods-pro','ps5','dualsense')
+        studio(S,k=1.9 if light else 1.25,front=22 if 'galaxy-ultra' not in n and ('iphone-' in n or 'pixel' in n) else 0,top=0 if 'watch' in n else 60)
+        cam((0,-7*S,1.3*S),(0,0,0),92); out('c_'+n)
+    print('done')
