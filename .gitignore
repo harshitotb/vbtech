@@ -1,0 +1,7 @@
+node_modules
+dist
+.ssr
+.netlify
+*.local
+.env
+.DS_Store
