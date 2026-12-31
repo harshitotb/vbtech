@@ -1,7 +1,7 @@
 """Converts renders to site assets. Run from the repository root: assets.py film|stills"""
 from PIL import Image; import glob,os,sys
 from concurrent.futures import ProcessPoolExecutor
-S='/tmp/vb-render/out/'; O='public/media/'; F='public/film/v1/'
+S='/tmp/vb-render/out/'; O='public/media/'; F='public/film/v2/'
 def rs(im,w): return im if im.width<=w else im.resize((w,round(im.height*w/im.width)),Image.LANCZOS)
 def film(a):
     f,o,q=a; Image.open(f).convert('RGB').save(o,quality=q,method=6)

@@ -7,7 +7,7 @@ import { useTier } from '../hooks/useTier'
 
 /** Length of the rendered camera move, in the same units as tools/render/film.py. */
 const LENGTH = 9
-const FRAMES = { d: 136, m: 68 }
+const FRAMES = { d: 271, m: 136 }
 const STATIONS = [
   { slug: 'iphone', at: [1.78, 2.3], name: 'iPhone', line: 'Metal, glass and a camera worth carrying.', image: 'iphone-pro-burgundy' },
   { slug: 'macbook', at: [3.1, 3.78], name: 'MacBook', line: 'All day on your lap. Quiet, light, ready.', image: 'macbook-black' },
@@ -30,7 +30,7 @@ export function Film() {
       if (gone || !canvas.current || !root.current) return
       const tall = matchMedia('(max-aspect-ratio: 4/5)').matches, set = tall ? 'm' : 'd'
       canvas.current.width = tall ? 700 : 1600; canvas.current.height = tall ? 1400 : 900
-      const player = createPlayer(canvas.current, `/film/v1/${set}`, FRAMES[set], (p) => {
+      const player = createPlayer(canvas.current, `/film/v2/${set}`, FRAMES[set], (p) => {
         const t = p * LENGTH
         setScene(t < HERO_END ? 'hero' : t > SAY[0] && t < SAY[1] ? 'say' : STATIONS.find((s) => t > s.at[0] && t < s.at[1])?.slug ?? '')
         if (bar.current) bar.current.style.transform = `scaleX(${p})`
@@ -50,8 +50,8 @@ export function Film() {
     <section ref={root} className={`film-stage ${still ? 'is-still' : ''}`}>
       <div className="film-view">
         <picture>
-          <source media="(max-aspect-ratio: 4/5)" srcSet="/film/v1/m/first.webp" width={700} height={1400} />
-          <img className="film-pic" src="/film/v1/d/first.webp" width={1600} height={900} alt="Burgundy iPhone standing in a dark studio, lit from the side" fetchPriority="high" />
+          <source media="(max-aspect-ratio: 4/5)" srcSet="/film/v2/m/first.webp" width={700} height={1400} />
+          <img className="film-pic" src="/film/v2/d/first.webp" width={1600} height={900} alt="Burgundy iPhone standing in a dark studio, lit from the side" fetchPriority="high" />
         </picture>
         <canvas ref={canvas} className="film-pic" aria-hidden="true" />
         <div className="film-shade" aria-hidden="true" />
