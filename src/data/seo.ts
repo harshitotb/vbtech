@@ -32,7 +32,7 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').repl
 export function structuredData(path: string) {
   const store = {
     '@type': 'ElectronicsStore', '@id': `${SITE_URL}/#store`, name: business.name, url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/icon-512.png`, image: [`${SITE_URL}/img/store-front-976.webp`, `${SITE_URL}/og/home.jpg`],
+    logo: `${SITE_URL}/icon-512.png`, image: [`${SITE_URL}/media/store-front-976.webp`, `${SITE_URL}/og/home.jpg`],
     telephone: business.phones.map((p) => `+91${p}`), sameAs: [business.instagram],
     address: { '@type': 'PostalAddress', streetAddress: business.street, addressLocality: business.city, addressRegion: business.region, postalCode: business.postcode, addressCountry: 'IN' },
     hasMap: business.directions, areaServed: 'Ghaziabad',

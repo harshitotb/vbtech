@@ -222,26 +222,28 @@ def dualsense(shell='#eef0f4'):
     def F(X,Y,Z,inner=0):
         X=np.abs(X)
         b=rbox(X,Y,Z,(0,0,1.2),(5.6,1.75,2.55),1.5); 
-        g=capsule(X,Y,Z,(5.35,.1,1.0),(6.5,1.1,-4.3),2.1,1.5)
+        g=capsule(X,Y,Z,(5.3,.1,1.2),(6.35,1.0,-3.5),2.0,1.42)
         return smin(b,g,1.6)
     bd=((-9.5,9.5),(-3.2,3.6),(-7.6,4.8))
     # white shell minus centre lower region; black core slightly smaller
     def cut(X,Z): 
-        A=np.abs(X); return np.maximum(A-(3.75+.42*np.clip(1.2-Z,-3,9)*.55),Z-1.1)
-    o.append(sdfmesh(lambda X,Y,Z:np.maximum(F(X,Y,Z),-cut(X,Z)),bd,wh,.13))
-    o.append(sdfmesh(lambda X,Y,Z:F(X,Y,Z)+.12,bd,blk,.16))
+        A=np.abs(X); return np.maximum(A-(3.85+.42*np.clip(1.2-Z,-3,9)*.42),Z-1.1)
+    o.append(sdfmesh(lambda X,Y,Z:np.maximum(F(X,Y,Z),-cut(X,Z)),bd,wh,.085))
+    o.append(sdfmesh(lambda X,Y,Z:F(X,Y,Z)+.12,bd,blk,.11))
     f=-1.75
     o.append(slab(6.3,3.1,.3,.55,.12,wh,(0,f-.0,2.1),(math.radians(-4),0,0),n=8))
     for s in (-1,1): o.append(slab(.12,2.7,.08,.05,.03,mat('pslight','#2f6bff',emit='#3d7bff',es=9),(s*3.32,f-.06,2.15),(0,s*.08,0),n=3,es=1))
     for s in (-1,1):
-        o.append(lathe([(1.5,.35),(1.5,0),(1.4,-.12),(1.25,-.05),(1.2,.3)],blk,(s*2.55,f+.1,-.85)))
-        o.append(lathe([(0,-1.0),(.75,-1.02),(.98,-1.12),(1.05,-1.0),(1.0,-.8),(.5,-.6),(.5,.2)],mat('stick','#121317',0,.6),(s*2.55,f+.1,-.85)))
+        o.append(lathe([(1.42,.35),(1.42,0),(1.33,-.1),(1.2,-.05),(1.12,.35)],blk,(s*2.55,f+.1,-.85)))
+        o.append(lathe([(0,-.62),(.62,-.64),(.8,-.74),(.88,-.7),(.9,-.62),(.85,-.5),(.42,-.38),(.42,.2)],mat('stick','#121317',0,.6),(s*2.55,f+.1,-.85)))
         o.append(slab(2.6,.9,.9,.42,.35,blk,(s*5.0,-.1,3.62),(0,s*.12,0),n=8)); o.append(slab(2.6,1.0,1.7,.4,.35,blk,(s*5.0,1.25,3.55),(0,s*.12,0),n=8))
+    def ys(x,z):
+        Y=np.linspace(-3,1,400); v=F(np.full(400,x),Y,np.full(400,z)); return float(Y[np.argmax(v<0)])
     ic=mat('btnclear','#dfe2e8',0,.12,1)
     for a in range(4):
         x,z=math.cos(a*pi/2),math.sin(a*pi/2)
-        o.append(lathe([(0,-.42),(.42,-.4),(.5,-.28),(.5,.3)],ic,(5.35+1.12*x,f+.2,1.95+1.12*z)))
-        o.append(slab(.72 if a%2==0 else .62,.62 if a%2==0 else .72,.35,.18,.1,ic,(-5.35+.78*x,f-.02,1.95+.78*z),n=6,es=3))
+        o.append(lathe([(0,-.42),(.42,-.4),(.5,-.28),(.5,.3)],ic,(5.2+.98*x,ys(5.2+.98*x,1.9+.98*z)+.3,1.9+.98*z),n=48))
+        o.append(slab(.72 if a%2==0 else .62,.62 if a%2==0 else .72,.35,.18,.1,ic,(-5.2+.7*x,ys(-5.2+.7*x,1.9+.7*z)+.02,1.9+.7*z),n=6,es=3))
     o.append(slab(.7,.45,.08,.2,.03,mat('stick'),(0,f+.12,-.35),es=2))
     return group(o,'dualsense')
 def tv(wall='w_tv'):

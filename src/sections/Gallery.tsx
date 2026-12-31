@@ -10,7 +10,7 @@ export function Film({ name, label }: { name: 'bag' | 'card'; label: string }) {
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!el.src) el.src = `/video/${name}.mp4`; el.play().catch(() => {}) } else el.pause() }, { threshold: 0.25 })
     io.observe(el); return () => io.disconnect()
   }, [name])
-  return <video ref={v} muted loop playsInline preload="none" poster={`/img/store-${name}-576.webp`} width={576} height={1024} aria-label={label} />
+  return <video ref={v} muted loop playsInline preload="none" poster={`/media/store-${name}-576.webp`} width={576} height={1024} aria-label={label} />
 }
 export function Gallery() {
   return (

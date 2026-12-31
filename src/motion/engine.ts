@@ -17,7 +17,7 @@ const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches
 
 export function startScroll() {
   if (lenis || !fine()) return // phones keep their native scrolling
-  lenis = new Lenis({ lerp: 0.11, anchors: true })
+  lenis = new Lenis({ lerp: 0.075, anchors: true })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis?.raf(t * 1000))
   gsap.ticker.lagSmoothing(0)
@@ -47,6 +47,9 @@ export function mountPage(root: HTMLElement) {
       const d = Number(el.dataset.drift)
       gsap.fromTo(el, { yPercent: -d }, { yPercent: d, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
     })
+    // Slow push in on every full-bleed scene, so the camera never quite stops.
+    all('.scene-img img').forEach((el) =>
+      gsap.fromTo(el, { scale: 1.14, transformOrigin: '50% 100%' }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el.closest('section') ?? el, start: 'top bottom', end: 'bottom top', scrub: true } }))
     const mm = gsap.matchMedia()
     mm.add('(min-width: 901px) and (pointer: fine)', () => {
       all('[data-track]').forEach((track) => {
