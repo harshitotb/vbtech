@@ -1,42 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button, Cut, WaButton } from '../components/ui'
 import { business, prettyPhone, whatsapp } from '../data/business'
-import { hasFastWebGL, useNear, useTier } from '../hooks/useTier'
+import { Journey } from '../sections/Journey'
 import { indianMobile, submitForm } from '../utils/forms'
 
-const STOPS = ['Earth', 'Asia', 'India', 'Uttar Pradesh', 'Ghaziabad']
 const INTERESTS = ['iPhone', 'MacBook', 'iPad', 'AirPods', 'Apple Watch', 'Samsung', 'Google Pixel', 'PS5 / Gaming', 'Smart LED', 'Sell My Phone', 'Exchange My Phone', 'Other']
-
-function Journey() {
-  const root = useRef<HTMLElement>(null), c = useRef<HTMLCanvasElement>(null), tier = useTier(), near = useNear(root, '200px'), [ready, setReady] = useState(false), [p, setP] = useState(0)
-  const still = tier === 'still'
-  useEffect(() => {
-    if (tier === 'pending' || !near || !hasFastWebGL()) return
-    let gone = false, undo: (() => void)[] = []
-    const go = () => Promise.all([import('../three/globe'), import('../motion/engine')]).then(([g, m]) => {
-      if (gone || !c.current || !root.current) return
-      const globe = g.createGlobe(c.current, tier !== 'live', () => setReady(true))
-      undo = [() => globe.destroy()]
-      if (still) globe.set(0.62)
-      else undo.push(m.progress(root.current, (v) => { globe.set(Math.min(1, v * 1.12)); setP(v) }))
-    }).catch(() => {})
-    // Let the page settle first on phones.
-    const id = setTimeout(go, tier === 'live' ? 0 : 1200)
-    return () => { gone = true; clearTimeout(id); undo.forEach((f) => f()); setReady(false) }
-  }, [tier, near, still])
-  const stop = still ? 4 : Math.min(4, Math.floor(p * 5.6)), end = still || p > 0.8
-  return (
-    <section ref={root} className={`journey ${still ? 'is-still' : ''}`}>
-      <div className="journey-in">
-        <div className={`globe-still ${ready ? 'off' : ''}`} aria-hidden="true" />
-        <canvas ref={c} className={ready ? 'on' : ''} aria-hidden="true" />
-        <div className={`journey-copy ${!still && p > 0.12 ? 'off' : ''}`}><h1>Find us. Experience the technology.</h1><p className="lead">Scroll to travel to our door, or go straight to <a href="#enquire">the enquiry form</a>.</p></div>
-        <ol className="stops" aria-hidden="true">{STOPS.map((s, i) => <li key={s} className={i === stop ? 'on' : i < stop ? 'past' : ''}>{s}</li>)}</ol>
-        <div className={`arrive ${end ? 'on' : ''}`} inert={!end}><p className="arrive-name">{business.name}</p><p>{business.address}</p><Button href={business.directions}>Get directions</Button></div>
-      </div>
-    </section>
-  )
-}
 
 type State = 'idle' | 'sending' | 'sent' | 'error'
 export default function Contact() {
@@ -60,7 +28,7 @@ export default function Contact() {
   const msg = (name: string) => err[name] && <p className="err" id={`${name}-e`}>{err[name]}</p>
   return (
     <>
-      <Journey />
+      <Journey><h1>Find us. Experience the technology.</h1><p className="lead">Scroll to travel to our door, or go straight to <a href="#enquire">the enquiry form</a>.</p></Journey>
       <section id="enquire" className="wrap contact">
         <div className="contact-side"><Cut text="Talk to us." />
           <ul className="lines">{business.phones.map((p) => <li key={p}><a className="num" href={`tel:+91${p}`}>{prettyPhone(p)}</a><a href={whatsapp(undefined, p)} target="_blank" rel="noopener" aria-label={`WhatsApp ${prettyPhone(p)}`}>WhatsApp</a></li>)}</ul>

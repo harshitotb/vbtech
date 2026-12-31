@@ -8,7 +8,7 @@ const NAV = [['/', 'Home'], ['/products', 'Products'], ['/exchange', 'Buy / Sell
 export const pageMessage = (path: string) =>
   path === '/exchange' ? 'Hello, I would like to exchange my existing phone. Please guide me through the process.' : categories.find((c) => `/${c.slug}` === path)?.message
 
-export const Logo = () => <Link to="/" className="logo" aria-label="VB Access The Tech, home"><img src="/img/vb-logo.webp" width="540" height="290" alt="" /><span>Access The Tech</span></Link>
+export const Logo = () => <Link to="/" className="logo" aria-label="VB Access The Tech, home"><img src="/media/vb-logo.webp" width="540" height="290" alt="" /><span>Access The Tech</span></Link>
 
 export function Header() {
   const { pathname } = useLocation(), [open, setOpen] = useState(false), [solid, setSolid] = useState(false), btn = useRef<HTMLButtonElement>(null)

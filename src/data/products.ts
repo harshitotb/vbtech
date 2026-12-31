@@ -4,7 +4,7 @@
  * - `price` and `available` are optional. Leave them out and the card shows
  *   "Contact us for current availability and pricing." Add e.g. price: '₹00,000'
  *   only when the store has confirmed it.
- * - `image` is the name of a render in public/img (c-<image>-520.webp/.avif).
+ * - `image` is the name of a render in public/media (c-<image>-520.webp/.avif).
  * - Colours and storage are the manufacturer's options, not a statement of stock.
  */
 export type Colour = [name: string, hex: string]

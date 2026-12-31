@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'/tmp/vb-render')
 from models import *
 def scene(w,h,spp=48,transparent=True):
-    s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=spp; s.cycles.use_denoising=True; s.cycles.max_bounces=6
+    s=bpy.context.scene; s.render.engine='CYCLES'; s.cycles.samples=spp; s.cycles.use_denoising=True; s.cycles.max_bounces=5; s.cycles.denoising_quality='BALANCED'; s.cycles.denoising_prefilter='FAST'
     s.cycles.use_adaptive_sampling=True; s.cycles.adaptive_threshold=.03
     s.render.resolution_x,s.render.resolution_y=w,h; s.render.film_transparent=transparent
     s.view_settings.view_transform='AgX'; s.view_settings.look='AgX - Medium High Contrast'

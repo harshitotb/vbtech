@@ -31,11 +31,13 @@ To show a price, add `price: '₹00,000'` to a product. Without one, the card sa
 
 **Forms:** `enquiry` and `exchange` use Netlify Forms and are declared in `public/__forms.html`. Form detection must be switched on in Netlify (Site configuration > Forms). Add an email notification there to be told about new enquiries.
 
-## How the 3D works
+## How the visuals work
 
-- `src/three/showroom.ts` is the home page stage, `viewer.ts` the draggable product viewer, `globe.ts` the contact page Earth.
-- `src/hooks/useTier.ts` picks the experience. Capable desktops run live 3D. Phones and lighter devices get pre-rendered films and stills. Reduced-motion visitors get stills.
-- `src/motion/engine.ts` holds all scroll animation. Sections opt in with data attributes.
-- Product models and renders are original, unbranded illustrations made with the Blender scripts in `tools/render`. They are not photographs of store stock.
+- `src/sections/Film.tsx` is the landing page film: one continuous camera move past every device. `src/motion/player.ts` scrubs its frames with the scroll. Desktop and portrait screens get separately framed cuts from `public/film`.
+- `src/sections/Journey.tsx` and `src/three/globe.ts` are the live 3D flight from Earth to Ghaziabad, used on the home and contact pages.
+- `src/motion/engine.ts` holds all other scroll animation. Sections opt in with data attributes.
+- Visitors who ask for reduced motion or data saving get still images.
+- All product images are original, unbranded, path-traced renders made with the Blender scripts in `tools/render`. They are illustrations, not photographs of store stock.
+- After re-rendering, publish frames under a new `public/film/vN` folder, because browsers cache the old one.
 
 Earth textures: NASA Visible Earth, via the `three-globe` package.

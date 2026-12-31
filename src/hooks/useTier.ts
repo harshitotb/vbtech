@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react'
 
-/** 'live' runs real-time 3D, 'film' plays pre-rendered images, 'still' honours reduced motion. */
+/** 'live' and 'film' both play the landing film; 'live' also gets the sharper globe. 'still' honours reduced motion and data saver. */
 export type Tier = 'pending' | 'live' | 'film' | 'still'
 type Nav = Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } }
 
 export function readTier(): Tier {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return 'still'
   const n = navigator as Nav
-  const slow = n.connection?.saveData || /2g/.test(n.connection?.effectiveType ?? '')
+  if (n.connection?.saveData || /2g/.test(n.connection?.effectiveType ?? '')) return 'still'
   const small = matchMedia('(max-width: 900px), (pointer: coarse)').matches
   const weak = (n.deviceMemory ?? 8) < 4 || (n.hardwareConcurrency ?? 8) < 4
   if (new URLSearchParams(location.search).get('view') === '3d') return 'live' // for testing
-  return slow || small || weak || !hasFastWebGL() ? 'film' : 'live'
+  return small || weak || !hasFastWebGL() ? 'film' : 'live'
 }
 export function hasWebGL() {
   try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false }
